@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';" />
+  <title>Nimbus Radio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="radio-cabinet" id="widget" data-playing="false">
+    <!-- Top Bezel (Draggable) -->
+    <header class="cabinet-header">
+      <div class="brand">
+        <span class="power-led" aria-hidden="true"></span>
+        <span class="brand-name">NIMBUS</span>
+        <span class="brand-sub">HI-FI TUNER</span>
+      </div>
+
+      <div class="window-controls">
+        <button
+          class="bezel-btn"
+          id="pinBtn"
+          type="button"
+          title="Fixar no topo"
+          aria-label="Fixar no topo"
+          aria-pressed="true"
+        >
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 17v5"/>
+            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+          </svg>
+        </button>
+        <button
+          class="bezel-btn"
+          id="minimizeBtn"
+          type="button"
+          title="Minimizar para bandeja"
+          aria-label="Minimizar"
+        >
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button
+          class="bezel-btn close-btn"
+          id="closeBtn"
+          type="button"
+          title="Fechar"
+          aria-label="Fechar"
+        >
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Horizontal Radio Deck -->
+    <div class="cabinet-body">
+      <!-- Left: Retro Speaker Grille -->
+      <aside class="speaker-grille" aria-hidden="true">
+        <div class="grille-mesh"></div>
+        <span class="grille-badge">FM</span>
+      </aside>
+
+      <!-- Right: Dial + Controls -->
+      <section class="tuner-deck" aria-label="Rádio">
+        <!-- Backlit Analog Dial -->
+        <div class="dial-window">
+          <div class="dial-info">
+            <div class="station-text">
+              <h1 class="station-title" id="stationTitle">Lo-Fi Chill</h1>
+              <span class="station-subtitle" id="stationSubtitle">Acordes quentes &amp; vinil</span>
+            </div>
+            <span class="freq-readout" id="freqBadge">88.5</span>
+          </div>
+
+          <div class="dial-scale" aria-hidden="true">
+            <div class="scale-ticks">
+              <span>88</span>
+              <span>92</span>
+              <span>96</span>
+              <span>100</span>
+              <span>104</span>
+              <span>108</span>
+            </div>
+            <div class="scale-rail">
+              <div class="tuning-needle" id="tuningNeedle"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Controls Visible in One Compact Row -->
+        <div class="controls-strip">
+          <div class="tuner-buttons">
+            <button class="skip-btn" id="prevBtn" type="button" title="Estação anterior (←)" aria-label="Estação anterior">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+              </svg>
+            </button>
+
+            <button class="power-btn" id="playBtn" type="button" title="Tocar / Pausar (Espaço)" aria-label="Tocar">
+              <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <button class="skip-btn" id="nextBtn" type="button" title="Próxima estação (→)" aria-label="Próxima estação">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="volume-control">
+            <svg class="vol-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <label class="sr-only" for="volumeSlider">Volume</label>
+            <input
+              type="range"
+              id="volumeSlider"
+              min="0"
+              max="100"
+              value="65"
+              aria-valuetext="65%"
+            />
+            <span class="vol-value" id="volumeValue">65%</span>
+          </div>
+
+          <button
+            class="timer-btn"
+            id="timerBtn"
+            type="button"
+            title="Temporizador (clique para alternar: Off / 15m / 30m / 60m)"
+            aria-label="Temporizador"
+          >
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 14"/>
+            </svg>
+            <span id="timerText">Off</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
